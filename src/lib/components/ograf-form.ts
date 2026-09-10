@@ -7,6 +7,7 @@ import {
   GDDMultiLineText,
   GDDFilePath,
   GDDSelect,
+  GDDSelectMultiple,
   GDDColorRRGGBB,
   GDDColorRRGGBBAA,
   GDDPercentage,

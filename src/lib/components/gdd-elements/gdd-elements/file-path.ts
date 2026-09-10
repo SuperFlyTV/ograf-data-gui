@@ -17,7 +17,9 @@ export class GDDFilePath extends GDDInputBase {
       this.elInput.name = this.path;
     }
 
-    this.elInput.value = this.value || "";
+    //  'HTMLInputElement': This input element accepts a filename, which may only be programmatically set to the empty string.
+    this.elInput.value = ""; // this.value || "";
+
     this._renderStyle();
 
     return initialRender;
