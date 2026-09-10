@@ -137,6 +137,8 @@ export class SuperFlyTvOgrafDataForm extends HTMLElement {
       gddType.startsWith("select/")
     )
       return new GDDSelect(options);
+    if (basicType === "array" && gddType.startsWith("select-multiple/"))
+      return new GDDSelectMultiple(options);
 
     if (basicType === "string" && gddType.startsWith("color-rrggbb/"))
       return new GDDColorRRGGBB(options);

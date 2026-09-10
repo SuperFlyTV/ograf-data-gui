@@ -82,6 +82,39 @@ export type GDDSpecificSchemas =
       };
     }
   | {
+      type: "array";
+      items: {
+        type: "string";
+        enum: string[]; // ["one", "two", "three"];
+      };
+      gddType: "select-multiple";
+      gddOptions: {
+        labels: Record<string, string>;
+      };
+    }
+  | {
+      type: "array";
+      items: {
+        type: "integer";
+        enum: number[]; // [1, 2, 3];
+      };
+      gddType: "select-multiple";
+      gddOptions: {
+        labels: Record<string, string>; // { "1": "Small"; "2": "Medium"; "3": "Large"
+      };
+    }
+  | {
+      type: "array";
+      items: {
+        type: "number";
+        enum: number[]; // [1.2, 3.5, 9.0];
+      };
+      gddType: "select-multiple";
+      gddOptions: {
+        labels: Record<string, string>; // { "1.2": "Small"; "3.5": "Medium"; "9.0": "Large" };
+      };
+    }
+  | {
       type: "string";
       pattern: "^#[0-9a-f]{6}$";
       gddType: "color-rrggbb";

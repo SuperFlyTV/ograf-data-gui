@@ -16,9 +16,26 @@ export const table: GDDSchema = {
   properties: {
     name: {
       type: "string",
-      gddType: "single-line",
+      gddType: "multi-line",
       default: "My Table",
-      description: "This is the name of the thing",
+      label: "Table Name",
+      description: "This is the name of the thing!\n asdfsdf",
+    },
+    stringEnum: {
+      type: "string",
+      enum: ["one", "two", "three"],
+      gddType: "select",
+      gddOptions: {
+        labels: {
+          one: "Label for one",
+          two: "Label for two",
+          three: "Label for three",
+        },
+      },
+    },
+    mynumber: {
+      type: "integer",
+      maximum: 10,
     },
     myHiddenProp: {
       type: "string",
@@ -26,6 +43,12 @@ export const table: GDDSchema = {
       default: "--hidden--",
       description: "This is a HIDDEN property that should not be rendered",
       hidden: true,
+    },
+    tablelofStrings: {
+      type: "array",
+      items: {
+        type: "string",
+      },
     },
 
     table: {
@@ -73,6 +96,20 @@ export const table: GDDSchema = {
           isActive: false,
         },
       ],
+    },
+
+    videoSettings: {
+      type: "object",
+      properties: {
+        resolution: {
+          type: "string",
+          enum: ["720p", "1080p", "4K"],
+        },
+        framerate: {
+          type: "integer",
+          enum: [24, 30, 60],
+        },
+      },
     },
   },
 };
@@ -408,6 +445,57 @@ export const constraints: GDDSchema = {
       // exclusiveMinimum: 0,
       // maximum: 3,
       // exclusiveMaximum: 3,
+    },
+  },
+};
+
+export const selectMultiple: GDDSchema = {
+  type: "object",
+  properties: {
+    strings: {
+      type: "array",
+      items: {
+        type: "string",
+        enum: ["one", "two", "three"],
+      },
+      gddType: "select-multiple",
+      gddOptions: {
+        labels: {
+          one: "Label for one",
+          two: "Label for two",
+          three: "Label for three",
+        },
+      },
+    },
+    numbers: {
+      type: "array",
+      items: {
+        type: "number",
+        enum: [1, 2, 3],
+      },
+      gddType: "select-multiple",
+      gddOptions: {
+        labels: {
+          1: "Label for one",
+          2: "Label for two",
+          3: "Label for three",
+        },
+      },
+    },
+    integers: {
+      type: "array",
+      items: {
+        type: "integer",
+        enum: [1, 2, 3],
+      },
+      gddType: "select-multiple",
+      gddOptions: {
+        labels: {
+          1: "Label for one",
+          2: "Label for two",
+          3: "Label for three",
+        },
+      },
     },
   },
 };

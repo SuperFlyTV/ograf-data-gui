@@ -16,3 +16,4 @@ export { GDDFilePath } from "./gdd-elements/file-path.js";
 export { GDDMultiLineText } from "./gdd-elements/multiline-text.js";
 export { GDDPercentage } from "./gdd-elements/percentage.js";
 export { GDDSelect } from "./gdd-elements/select.js";
+export { GDDSelectMultiple } from "./gdd-elements/select-multiple.js";
