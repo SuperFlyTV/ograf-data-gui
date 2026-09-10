@@ -6,6 +6,8 @@ import { SuperFlyTvOgrafDataForm } from "./main.js";
   The actual components are in lib/*
 */
 
+SuperFlyTvOgrafDataForm.register();
+
 // class TMP_GDD extends GDDElementBase {
 //   render(): boolean {
 //     this.innerHTML = "TMPGDD";

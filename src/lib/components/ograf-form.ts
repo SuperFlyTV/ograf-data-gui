@@ -30,6 +30,14 @@ export class SuperFlyTvOgrafDataForm extends HTMLElement {
   private elForm: HTMLFormElement | null = null;
   private elContent: GDDElementBase | null = null;
 
+  /** Register web component */
+  static register() {
+    window.customElements.define(
+      "superflytv-ograf-form",
+      SuperFlyTvOgrafDataForm,
+    );
+  }
+
   constructor() {
     super();
 
@@ -266,5 +274,3 @@ export class SuperFlyTvOgrafDataForm extends HTMLElement {
 export type GetGDDElementFunctionOptional = (
   props: Parameters<GetGDDElementFunction>[0],
 ) => GDDElementBase | undefined;
-
-window.customElements.define("superflytv-ograf-form", SuperFlyTvOgrafDataForm);
