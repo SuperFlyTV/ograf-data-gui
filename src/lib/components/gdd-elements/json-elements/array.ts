@@ -33,6 +33,7 @@ export class GDDArray extends GDDElementBase {
     return initialRender;
   }
 }
+const LIMIT_MANY = 5;
 export class GDDSimpleArray extends GDDElementBase {
   private content: {
     addButton: HTMLButtonElement;
@@ -94,6 +95,13 @@ export class GDDSimpleArray extends GDDElementBase {
       item.element.destroy();
       this.content.itemsContainer.removeChild(item.container);
     }
+    if (this.value.length > LIMIT_MANY) {
+      this.content.itemsContainer.classList.add("gdd-simple-array-items-many");
+    } else {
+      this.content.itemsContainer.classList.remove(
+        "gdd-simple-array-items-many",
+      );
+    }
 
     for (let i = 0; i < this.value.length; i++) {
       const itemPath = `${this.path}[${i}]`;
@@ -138,9 +146,9 @@ export class GDDSimpleArray extends GDDElementBase {
             if (newIndex !== undefined) {
               nthInIterable(
                 this.content?.itemsContainer.querySelectorAll<HTMLInputElement>(
-                  "input, textarea"
+                  "input, textarea",
                 ),
-                newIndex
+                newIndex,
               )?.focus();
             }
           } else if (
@@ -156,9 +164,9 @@ export class GDDSimpleArray extends GDDElementBase {
 
             nthInIterable(
               this.content?.itemsContainer.querySelectorAll<HTMLInputElement>(
-                "input, textarea"
+                "input, textarea",
               ),
-              Math.max(0, contentItem.index - 1)
+              Math.max(0, contentItem.index - 1),
             )?.focus();
           } else {
             e.stopPropagation();
@@ -207,8 +215,13 @@ export class GDDSimpleArray extends GDDElementBase {
     if (this.renderOptions.formStyle === "default") {
       this.content.itemsContainer.style.display = "inline-block";
       for (const item of this.content.items) {
-        item.container.style.display = "inline-block";
-        item.container.style.margin = "0.25em";
+        if (this.content.items.length < LIMIT_MANY) {
+          item.container.style.display = "inline-block";
+          item.container.style.margin = "0.25em";
+        } else {
+          item.container.style.display = "block";
+          item.container.style.margin = "";
+        }
       }
     } else {
       // No style
@@ -354,7 +367,7 @@ export class GDDTable extends GDDElementBase {
         // Array of not-objects
         console.error(
           "Internal error: GDDTable used for non-object array",
-          this.schema
+          this.schema,
         );
       }
 
@@ -441,7 +454,7 @@ export class GDDArrayProperty extends GDDElementBase {
           renderContentError(
             this.content.contentError,
             this.schema,
-            e.detail.value
+            e.detail.value,
           );
         }
       });
@@ -450,7 +463,7 @@ export class GDDArrayProperty extends GDDElementBase {
           renderContentError(
             this.content.contentError,
             this.schema,
-            e.detail.value
+            e.detail.value,
           );
         }
       });

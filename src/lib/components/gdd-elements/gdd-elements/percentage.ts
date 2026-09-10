@@ -35,13 +35,13 @@ export class GDDPercentage extends GDDInputNumberBase {
           if (value !== null) {
             this._decimalDigitCount = Math.max(
               this._decimalDigitCount || 0,
-              this.getDigitCount(value)
+              this.getDigitCount(value),
             );
             const lsp = 1 / Math.pow(10, this._decimalDigitCount + 2);
 
             const newValue = precisionRound(
               value + Math.min(0.01, lsp) * change,
-              this.MAX_PRECISION
+              this.MAX_PRECISION,
             );
 
             this.elInput.value = this._stringifyValue(newValue);
@@ -89,7 +89,7 @@ export class GDDPercentage extends GDDInputNumberBase {
     this._decimalDigitCount = null;
     // Render Style:
     if (this.renderOptions.formStyle === "default") {
-      // this.style.display = "grid";
+      this.style.maxWidth = "5em";
     } else {
       // No style
     }
@@ -124,7 +124,7 @@ export class GDDPercentage extends GDDInputNumberBase {
         if (decimalDigitCount === 0) str += ".";
         str += "00000000000".slice(
           0,
-          this._decimalDigitCount - decimalDigitCount
+          this._decimalDigitCount - decimalDigitCount,
         );
       }
     }

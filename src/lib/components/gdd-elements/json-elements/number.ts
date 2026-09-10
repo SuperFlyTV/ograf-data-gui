@@ -6,7 +6,7 @@ export class GDDNumber extends GDDInputNumberBase {
 
     // RenderStyle:
     if (this.renderOptions.formStyle === "default") {
-      // this.style.display = "grid";
+      this.style.maxWidth = "5em";
     } else {
       // No style
     }
