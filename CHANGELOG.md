@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.1.0](https://github.com/SuperFlyTV/ograf-form/compare/v1.0.0...v1.1.0) (2026-09-11)
+
+
+### Features
+
+* add support for select-multiple ([b7d28ad](https://github.com/SuperFlyTV/ograf-form/commit/b7d28ad88fc85e44a2c6bc120c739c84dcd773ef))
+
+
+### Bug Fixes
+
+* dont set value of file input programatically ([8b4458f](https://github.com/SuperFlyTV/ograf-form/commit/8b4458fe7532a26bd12036a4ce13089969eee7fe))
+* improve rendering of numbers and arrays ([2899f88](https://github.com/SuperFlyTV/ograf-form/commit/2899f8828ee6a694377ae36573358902aa113c92))
+
 ## [1.0.0](https://github.com/SuperFlyTV/ograf-form/compare/v0.1.3...v1.0.0) (2026-05-05)
 
 
