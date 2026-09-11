@@ -36,4 +36,8 @@
   "include": [
     "src"
   ],
+  "exclude": [
+    "src/dev.ts",
+    "src/exampleSchemas.ts",
+  ]
 }

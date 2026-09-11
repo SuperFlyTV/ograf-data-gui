@@ -1,10 +1,14 @@
 import { isEqual } from "./lib.js";
 import type { GDDSchema } from "./types.js";
 
+/**
+ * Validates OGraf data against a given OGraf Schema.
+ * @returns Any errors found in the data.
+ */
 export function validateDataSimple(
   schema: GDDSchema,
   data: any,
-  path: string
+  path: string = "",
 ): ValidateResult {
   // This is a simple, not complete JSON data validator.
   let errors: string[] = [];
@@ -28,7 +32,7 @@ export function validateDataSimple(
         const r = validateDataSimple(
           schema.properties[key],
           data[key],
-          `${path}.${key}`
+          `${path}.${key}`,
         );
         errors.push(...r.errors);
       }
@@ -47,7 +51,7 @@ type ValidateResult = {
 function validateMainType(
   schema: GDDSchema,
   data: any,
-  path: string
+  path: string,
 ): string[] | null {
   const mainType = Array.isArray(schema.type) ? schema.type[0] : schema.type;
   const isOptional = Array.isArray(schema.type)
@@ -89,14 +93,14 @@ function validateMainType(
 function validateConstraints(
   schema: GDDSchema,
   data: any,
-  path: string
+  path: string,
 ): string[] {
   let errors: string[] = [];
 
   if (schema.const !== undefined) {
     if (!isEqual(schema.const, data))
       errors.push(
-        `${path} must be constant value ${JSON.stringify(schema.const)}`
+        `${path} must be constant value ${JSON.stringify(schema.const)}`,
       );
   }
   if (schema.enum !== undefined) {
@@ -160,8 +164,8 @@ function validateConstraints(
         if (existing.has(item)) {
           errors.push(
             `${path} must have all unique items (${JSON.stringify(
-              item
-            )} is duplicated)`
+              item,
+            )} is duplicated)`,
           );
           break;
         } else {
@@ -184,7 +188,7 @@ function validateConstraints(
       }
       if (!found)
         errors.push(
-          `${path} must contain at least one item matching schema: "${lastError}"`
+          `${path} must contain at least one item matching schema: "${lastError}"`,
         );
     }
   }
@@ -213,7 +217,7 @@ function validateConstraints(
     ) {
       if (Object.keys(data).length > schema.maxProperties)
         errors.push(
-          `${path} must have at most ${schema.maxProperties} properties`
+          `${path} must have at most ${schema.maxProperties} properties`,
         );
     }
   }
@@ -226,7 +230,7 @@ function validateConstraints(
     ) {
       if (Object.keys(data).length < schema.minProperties)
         errors.push(
-          `${path} must have at least ${schema.minProperties} properties`
+          `${path} must have at least ${schema.minProperties} properties`,
         );
     }
   }
@@ -251,7 +255,7 @@ function validateConstraints(
       const r = validateDataSimple(
         schema.propertyNames as GDDSchema,
         key,
-        `property "${key}"`
+        `property "${key}"`,
       );
       errors.push(...r.errors);
     }
@@ -264,7 +268,7 @@ function validateConstraints(
         const thenResult = validateDataSimple(
           schema.then as GDDSchema,
           data,
-          path
+          path,
         );
         errors.push(...thenResult.errors);
       }
@@ -273,7 +277,7 @@ function validateConstraints(
         const elseResult = validateDataSimple(
           schema.else as GDDSchema,
           data,
-          path
+          path,
         );
         errors.push(...elseResult.errors);
       }
@@ -296,8 +300,8 @@ function validateConstraints(
     if (allErrors.length > 0) {
       errors.push(
         `${path} must match at least one schema in "anyOf": ${allErrors.join(
-          "; "
-        )}`
+          "; ",
+        )}`,
       );
     }
   }
@@ -312,8 +316,8 @@ function validateConstraints(
     if (validCount !== 1) {
       errors.push(
         `${path} must match exactly one schema in "oneOf", but matched ${validCount}. ${lastErrors.join(
-          "; "
-        )}`
+          "; ",
+        )}`,
       );
     }
   }
@@ -321,7 +325,7 @@ function validateConstraints(
     const r = validateDataSimple(schema.not as GDDSchema, data, path);
     if (r.errors.length === 0) {
       errors.push(
-        `${path} must NOT match schema: ${JSON.stringify(schema.not)}`
+        `${path} must NOT match schema: ${JSON.stringify(schema.not)}`,
       );
     }
   }

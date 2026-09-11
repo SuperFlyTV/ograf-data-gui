@@ -26,6 +26,9 @@ import {
   type GetGDDElementFunction,
 } from "./gdd-elements/lib/_base.js";
 
+/**
+ * Web Component for Ograf Data Form
+ */
 export class SuperFlyTvOgrafDataForm extends HTMLElement {
   private elError = document.createElement("div");
   private elForm: HTMLFormElement | null = null;

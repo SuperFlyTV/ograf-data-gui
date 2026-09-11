@@ -1,6 +1,9 @@
 import type { JSONSchema7TypeName } from "json-schema";
 import type { GDDSchema } from "./types.js";
 
+/**
+ * Validates a GDD / OGraf Schema. Throws an error if there are any issues.
+ */
 export function validateGDDSchema(schema: GDDSchema) {
   if (typeof schema !== "object") throw new Error(`Schema is not an object`);
   if (Array.isArray(schema)) throw new Error(`Schema is an Array`);

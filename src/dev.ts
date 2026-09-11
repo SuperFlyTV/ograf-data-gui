@@ -76,26 +76,24 @@ function renderSchema(schema: any) {
 
   container.appendChild(form);
 }
-function renderHTML(schema: any) {
-  const container = document.createElement("div");
-  container.style.width = "100vw";
-  app.appendChild(container);
 
-  const dataDiv = document.createElement("div");
-  app.appendChild(dataDiv);
-  dataDiv.style.whiteSpace = "pre";
+// function renderHTML(schema: any) {
+//   const container = document.createElement("div");
+//   container.style.width = "100vw";
+//   app.appendChild(container);
+//   const dataDiv = document.createElement("div");
+//   app.appendChild(dataDiv);
+//   dataDiv.style.whiteSpace = "pre";
+//   // container.appendChild(form);
+//   container.innerHTML = `
+//     <superflytv-ograf-form
+//         schema='${JSON.stringify(schema)}'
+//         onchange="console.log('HTML: Caught change event', this.value)"
+//         onkeyup="console.log('HTML: Caught keyup event', this.value)"
+//     ></superflytv-ograf-form>
 
-  // container.appendChild(form);
-  container.innerHTML = `
-    <superflytv-ograf-form
-        schema='${JSON.stringify(schema)}'
-
-        onchange="console.log('HTML: Caught change event', this.value)"
-        onkeyup="console.log('HTML: Caught keyup event', this.value)"
-    ></superflytv-ograf-form>
-
-  `;
-}
+//   `;
+// }
 
 renderSchema(examples.simple);
 renderSchema(examples.nakedTable);

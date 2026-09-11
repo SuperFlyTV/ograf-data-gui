@@ -33,12 +33,11 @@ export class GDDSelectMultiple extends GDDElementBase {
         if (!e.target) return;
 
         const selectedOptions = (e.target as any)
-          .selectedOptions as HTMLCollection;
+          .selectedOptions as HTMLOptionElement[];
 
         const selectedValues: any[] = [];
         for (const selectedOption of selectedOptions) {
-          const option =
-            this._options[(selectedOption as HTMLOptionElement).value];
+          const option = this._options[selectedOption.value];
 
           if (option) selectedValues.push(option.value);
         }
